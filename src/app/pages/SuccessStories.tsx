@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Star, Quote, Award } from 'lucide-react';
+import { Star, Quote, Award, TrendingUp } from 'lucide-react';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 
@@ -64,11 +64,12 @@ const STORIES = [
   }
 ];
 
-function TrendingUpIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-  )
-}
+const filterButtons = [
+  { key: 'all', label: 'All Stories', color: '#00f0ff' },
+  { key: 'admission', label: 'College Admissions', color: '#9d4edd' },
+  { key: 'improvement', label: 'Score Improvements', color: '#00ff88' },
+  { key: 'testimonial', label: 'Testimonials', color: '#ff00aa' }
+];
 
 export default function SuccessStories() {
   const [filter, setFilter] = useState<'all' | 'admission' | 'improvement' | 'testimonial'>('all');
@@ -76,63 +77,70 @@ export default function SuccessStories() {
   const filteredStories = STORIES.filter(story => filter === 'all' || story.category === filter);
 
   return (
-    <div className="font-body text-[#334155]">
-      <div className="bg-[#1E3A5F] text-white py-20">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">Success Stories</h1>
-          <p className="text-xl text-blue-100 max-w-2xl mx-auto">
+    <div className="font-body text-gray-300 bg-[#0a0a0f]">
+      {/* Hero Section */}
+      <div className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#00ff88]/10 to-transparent" />
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="font-heading font-bold text-4xl md:text-5xl mb-4 text-white"
+          >
+            Success <span className="text-[#00ff88]">Stories</span>
+          </motion.h1>
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto">
             Celebrating the achievements of our dedicated students.
           </p>
         </div>
       </div>
 
-      <div className="bg-[#F8FAFC] border-b border-gray-100 py-12">
+      {/* University Logos */}
+      <div className="border-y border-white/10 py-12 bg-[#12121a]/50">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-sm font-bold tracking-widest text-[#64748B] uppercase mb-8">Trusted by students admitted to</p>
-          <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
-            <span className="text-2xl font-serif font-bold text-[#A51C30]">HARVARD</span>
-            <span className="text-2xl font-serif font-bold text-[#A31F34]">MIT</span>
-            <span className="text-2xl font-serif font-bold text-[#E77500]">PRINCETON</span>
-            <span className="text-2xl font-serif font-bold text-[#00356B]">YALE</span>
-            <span className="text-2xl font-serif font-bold text-[#C90016]">CORNELL</span>
-            <span className="text-2xl font-serif font-bold text-[#003B5C]">COLUMBIA</span>
+          <p className="text-sm font-bold tracking-widest text-gray-500 uppercase mb-8">Trusted by students admitted to</p>
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
+            {[
+              { name: "HARVARD", color: "#A51C30" },
+              { name: "MIT", color: "#A31F34" },
+              { name: "PRINCETON", color: "#E77500" },
+              { name: "YALE", color: "#00356B" },
+              { name: "CORNELL", color: "#C90016" },
+              { name: "COLUMBIA", color: "#003B5C" }
+            ].map((uni, i) => (
+              <motion.span
+                key={i}
+                initial={{ opacity: 0.3 }}
+                whileHover={{ opacity: 1, scale: 1.05 }}
+                className="text-2xl font-serif font-bold transition-all cursor-default"
+                style={{ color: uni.color }}
+              >
+                {uni.name}
+              </motion.span>
+            ))}
           </div>
         </div>
       </div>
 
+      {/* Stories Section */}
       <section className="py-20">
         <div className="container mx-auto px-4 md:px-6">
+          {/* Filter Buttons */}
           <div className="flex justify-center mb-12 flex-wrap gap-4">
-            <Button
-              variant={filter === 'all' ? "default" : "outline"}
-              onClick={() => setFilter('all')}
-              className={filter === 'all' ? "bg-[#1E3A5F]" : ""}
-            >
-              All Stories
-            </Button>
-            <Button
-              variant={filter === 'admission' ? "default" : "outline"}
-              onClick={() => setFilter('admission')}
-              className={filter === 'admission' ? "bg-[#1E3A5F]" : ""}
-            >
-              College Admissions
-            </Button>
-            <Button
-              variant={filter === 'improvement' ? "default" : "outline"}
-              onClick={() => setFilter('improvement')}
-              className={filter === 'improvement' ? "bg-[#1E3A5F]" : ""}
-            >
-              Score Improvements
-            </Button>
-            <Button
-              variant={filter === 'testimonial' ? "default" : "outline"}
-              onClick={() => setFilter('testimonial')}
-              className={filter === 'testimonial' ? "bg-[#1E3A5F]" : ""}
-            >
-              Testimonials
-            </Button>
+            {filterButtons.map((btn) => (
+              <Button
+                key={btn.key}
+                variant={filter === btn.key ? "neonFilled" : "glass"}
+                onClick={() => setFilter(btn.key as any)}
+                className={filter === btn.key ? "" : "hover:border-white/30"}
+                style={filter === btn.key ? { backgroundColor: btn.color, color: '#0a0a0f' } : {}}
+              >
+                {btn.label}
+              </Button>
+            ))}
           </div>
 
+          {/* Story Cards */}
           <motion.div
             layout
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
@@ -147,56 +155,70 @@ export default function SuccessStories() {
                   transition={{ duration: 0.3 }}
                   key={story.id}
                 >
-                  <Card className="h-full hover:shadow-lg transition-shadow border border-gray-100 overflow-hidden">
+                  <Card variant="glass" className="h-full hover-lift overflow-hidden">
                     <CardContent className="p-0">
                       <div className="p-8 space-y-4">
+                        {/* Profile */}
                         <div className="flex items-center gap-4 mb-4">
                           {story.image ? (
-                            <img src={story.image} alt={story.name} className="w-16 h-16 rounded-full object-cover border-2 border-white shadow-sm" />
+                            <div className="relative">
+                              <div className="absolute -inset-1 bg-gradient-to-r from-[#00f0ff] to-[#9d4edd] rounded-full blur-sm opacity-50" />
+                              <img
+                                src={story.image}
+                                alt={story.name}
+                                className="relative w-16 h-16 rounded-full object-cover border-2 border-white/20"
+                              />
+                            </div>
                           ) : (
-                            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-[#1E3A5F] font-bold text-xl">
+                            <div className="w-16 h-16 rounded-full bg-[#00f0ff]/10 flex items-center justify-center text-[#00f0ff] font-bold text-xl border border-[#00f0ff]/30">
                               {story.name.charAt(0)}
                             </div>
                           )}
                           <div>
-                            <h3 className="font-heading font-bold text-lg text-[#1E3A5F]">{story.name}</h3>
-                            <p className="text-xs text-[#64748B] uppercase tracking-wide font-medium">
+                            <h3 className="font-heading font-bold text-lg text-white">{story.name}</h3>
+                            <p className="text-xs text-gray-500 uppercase tracking-wide font-medium">
                               {story.category === 'admission' ? `Class of ${story.year}` :
                                 story.category === 'improvement' ? 'Student' : story.role}
                             </p>
                           </div>
                         </div>
 
+                        {/* Admission Badge */}
                         {story.category === 'admission' && (
-                          <div className="bg-blue-50 p-4 rounded-xl mb-4">
-                            <div className="flex items-center gap-2 text-[#2563EB] font-bold mb-1">
+                          <div className="bg-[#9d4edd]/10 border border-[#9d4edd]/30 p-4 rounded-xl mb-4">
+                            <div className="flex items-center gap-2 text-[#9d4edd] font-bold mb-1">
                               <Award size={18} />
                               <span>Accepted to</span>
                             </div>
-                            <p className="font-heading font-bold text-xl text-[#1E3A5F]">{story.university}</p>
-                            <p className="text-sm text-[#64748B]">{story.major}</p>
+                            <p className="font-heading font-bold text-xl text-white">{story.university}</p>
+                            <p className="text-sm text-gray-400">{story.major}</p>
                           </div>
                         )}
 
+                        {/* Score Improvement */}
                         {story.category === 'improvement' && (
-                          <div className="bg-green-50 p-4 rounded-xl mb-4">
-                            <div className="flex items-center gap-2 text-[#059669] font-bold mb-1">
-                              <TrendingUpIcon />
+                          <div className="bg-[#00ff88]/10 border border-[#00ff88]/30 p-4 rounded-xl mb-4">
+                            <div className="flex items-center gap-2 text-[#00ff88] font-bold mb-1">
+                              <TrendingUp size={18} />
                               <span>{story.title}</span>
                             </div>
-                            <p className="font-heading font-bold text-2xl text-[#1E3A5F]">{story.stats}</p>
+                            <p className="font-heading font-bold text-2xl text-white font-mono">{story.stats}</p>
                           </div>
                         )}
 
+                        {/* Testimonial Rating */}
                         {story.category === 'testimonial' && (
-                          <div className="flex gap-1 text-yellow-400 mb-2">
-                            {[...Array(story.rating)].map((_, i) => <Star key={i} size={16} fill="currentColor" />)}
+                          <div className="flex gap-1 text-[#ffaa00] mb-2">
+                            {[...Array(story.rating)].map((_, i) => (
+                              <Star key={i} size={16} fill="currentColor" />
+                            ))}
                           </div>
                         )}
 
+                        {/* Quote */}
                         <div className="relative">
-                          <Quote className="absolute -top-2 -left-2 text-gray-200" size={24} />
-                          <p className="text-[#64748B] italic relative z-10 pl-4">"{story.quote}"</p>
+                          <Quote className="absolute -top-2 -left-2 text-white/10" size={24} />
+                          <p className="text-gray-400 italic relative z-10 pl-4">"{story.quote}"</p>
                         </div>
                       </div>
                     </CardContent>

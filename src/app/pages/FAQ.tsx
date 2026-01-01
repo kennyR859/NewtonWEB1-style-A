@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Search, MessageCircle } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Search, MessageCircle, HelpCircle } from 'lucide-react';
 import { Input } from '../components/ui/input';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../components/ui/accordion';
 import { Button } from '../components/ui/button';
+import { Card, CardContent } from '../components/ui/card';
 import { Link } from 'react-router-dom';
 
 const FAQS = [
@@ -38,6 +40,12 @@ const FAQS = [
   }
 ];
 
+const categoryColors: Record<string, string> = {
+  "Admissions": "#00f0ff",
+  "Academics": "#9d4edd",
+  "Tuition": "#00ff88"
+};
+
 export default function FAQ() {
   const [search, setSearch] = useState("");
 
@@ -47,56 +55,112 @@ export default function FAQ() {
   );
 
   return (
-    <div className="font-body text-[#334155]">
-      <div className="bg-[#1E3A5F] text-white py-20">
-        <div className="container mx-auto px-4 md:px-6 text-center">
-          <h1 className="font-heading font-bold text-4xl md:text-5xl mb-4">Frequently Asked Questions</h1>
-          <p className="text-xl text-blue-100 max-w-2xl mx-auto mb-8">
+    <div className="font-body text-gray-300 bg-[#0a0a0f]">
+      {/* Hero Section */}
+      <div className="relative py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-[#00f0ff]/10 to-transparent" />
+        <div className="container mx-auto px-4 md:px-6 text-center relative z-10">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="font-heading font-bold text-4xl md:text-5xl mb-4 text-white"
+          >
+            Frequently Asked <span className="text-[#00f0ff]">Questions</span>
+          </motion.h1>
+          <p className="text-xl text-gray-400 max-w-2xl mx-auto mb-8">
             Find answers to common questions about our programs and policies.
           </p>
-          <div className="max-w-md mx-auto relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="max-w-md mx-auto relative"
+          >
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#00f0ff]" size={20} />
             <Input
               placeholder="Search questions..."
-              className="pl-10 h-12 rounded-full bg-white text-gray-900 border-none shadow-lg focus-visible:ring-2 focus-visible:ring-[#059669]"
+              className="pl-12 h-14 rounded-full bg-white/5 backdrop-blur-md border-white/10 text-white placeholder:text-gray-500 focus:border-[#00f0ff] focus:ring-[#00f0ff]/20 shadow-[0_0_20px_rgba(0,240,255,0.1)]"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      <section className="py-20 bg-[#F8FAFC]">
+      {/* FAQ Section */}
+      <section className="py-20">
         <div className="container mx-auto px-4 md:px-6 max-w-3xl">
           {filteredFaqs.length > 0 ? (
             <Accordion type="single" collapsible className="space-y-4">
               {filteredFaqs.map((faq, i) => (
-                <AccordionItem key={i} value={`item-${i}`} className="bg-white rounded-xl border border-gray-100 px-2 shadow-sm">
-                  <AccordionTrigger className="text-left font-medium text-[#1E3A5F] px-4 py-4 hover:no-underline hover:text-[#2563EB]">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="px-4 pb-4 text-[#64748B]">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.1 }}
+                >
+                  <AccordionItem
+                    value={`item-${i}`}
+                    className="bg-white/5 backdrop-blur-sm rounded-xl border border-white/10 px-2 overflow-hidden"
+                  >
+                    <AccordionTrigger className="text-left font-medium text-white px-4 py-5 hover:no-underline group">
+                      <div className="flex items-center gap-3">
+                        <span
+                          className="px-2 py-0.5 text-xs font-bold rounded-full"
+                          style={{
+                            backgroundColor: `${categoryColors[faq.category]}15`,
+                            color: categoryColors[faq.category],
+                            border: `1px solid ${categoryColors[faq.category]}40`
+                          }}
+                        >
+                          {faq.category}
+                        </span>
+                        <span className="group-hover:text-[#00f0ff] transition-colors">
+                          {faq.question}
+                        </span>
+                      </div>
+                    </AccordionTrigger>
+                    <AccordionContent className="px-4 pb-5 text-gray-400">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                </motion.div>
               ))}
             </Accordion>
           ) : (
             <div className="text-center py-12">
+              <HelpCircle size={48} className="mx-auto text-gray-600 mb-4" />
               <p className="text-gray-500">No results found for "{search}".</p>
+              <Button
+                variant="ghost"
+                className="mt-4 text-[#00f0ff]"
+                onClick={() => setSearch("")}
+              >
+                Clear search
+              </Button>
             </div>
           )}
 
-          <div className="mt-16 text-center bg-white p-8 rounded-2xl shadow-md border border-gray-100">
-            <div className="w-16 h-16 bg-blue-50 text-[#2563EB] rounded-full flex items-center justify-center mx-auto mb-4">
-              <MessageCircle size={32} />
-            </div>
-            <h3 className="font-heading font-bold text-xl text-[#1E3A5F] mb-2">Still have questions?</h3>
-            <p className="text-[#64748B] mb-6">Can't find the answer you're looking for? Please chat to our friendly team.</p>
-            <Button asChild className="bg-[#1E3A5F] hover:bg-[#152943]">
-              <Link to="/contact">Contact Support</Link>
-            </Button>
-          </div>
+          {/* Contact CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mt-16"
+          >
+            <Card variant="glass" className="text-center">
+              <CardContent className="p-8">
+                <div className="w-16 h-16 bg-[#9d4edd]/10 text-[#9d4edd] rounded-full flex items-center justify-center mx-auto mb-4 shadow-[0_0_20px_rgba(157,78,221,0.2)]">
+                  <MessageCircle size={32} />
+                </div>
+                <h3 className="font-heading font-bold text-xl text-white mb-2">Still have questions?</h3>
+                <p className="text-gray-400 mb-6">Can't find the answer you're looking for? Please chat to our friendly team.</p>
+                <Button asChild variant="neonPurple">
+                  <Link to="/contact">Contact Support</Link>
+                </Button>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </section>
     </div>

@@ -2,12 +2,23 @@ import * as React from "react";
 
 import { cn } from "./utils";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+interface CardProps extends React.ComponentProps<"div"> {
+  variant?: "default" | "glass" | "gradient";
+}
+
+function Card({ className, variant = "default", ...props }: CardProps) {
+  const variants = {
+    default: "bg-card text-card-foreground border border-white/10",
+    glass: "bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-white/[0.07] hover:border-white/15 transition-all duration-300",
+    gradient: "bg-[#0a0a0f] border-2 border-transparent bg-clip-padding relative before:absolute before:inset-[-2px] before:bg-gradient-to-r before:from-[#00f0ff] before:via-[#9d4edd] before:to-[#ff00aa] before:rounded-[18px] before:-z-10 text-white",
+  };
+
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-card text-card-foreground flex flex-col gap-6 rounded-xl border",
+        "flex flex-col gap-6 rounded-2xl",
+        variants[variant],
         className,
       )}
       {...props}
@@ -32,7 +43,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <h4
       data-slot="card-title"
-      className={cn("leading-none", className)}
+      className={cn("leading-none font-heading text-lg", className)}
       {...props}
     />
   );
@@ -42,7 +53,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <p
       data-slot="card-description"
-      className={cn("text-muted-foreground", className)}
+      className={cn("text-muted-foreground font-body", className)}
       {...props}
     />
   );
@@ -65,7 +76,7 @@ function CardContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-content"
-      className={cn("px-6 [&:last-child]:pb-6", className)}
+      className={cn("px-6 [&:last-child]:pb-6 font-body", className)}
       {...props}
     />
   );
