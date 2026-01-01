@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Merriweather:wght@300;400;700&family=Raleway:wght@400;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --newton-blue: #1E3A5F;
+  --newton-ocean: #2563EB;
+  --newton-sky: #3B82F6;
+  --newton-emerald: #059669;
+  --newton-teal: #0D9488;
+  --newton-mint: #D1FAE5;
+  --newton-snow: #F8FAFC;
+  --newton-slate: #64748B;
+  --newton-dark-slate: #334155;
+  --newton-near-black: #0F172A;
+
+  /* Typography */
+  --font-heading: "Raleway", -apple-system, sans-serif;
+  --font-body: "Merriweather", Georgia, serif;
+  --font-ui: "Inter", -apple-system, sans-serif;
+}
+
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body); }
+.font-ui { font-family: var(--font-ui); }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--newton-snow);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--newton-slate);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--newton-blue);
+}
